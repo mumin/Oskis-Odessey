@@ -10,6 +10,7 @@ server = FastMCP("Oski's Odyssey")
 
 server.mount(prompts)
 server.mount(resources)
+server.mount(tools)
 
 if __name__ == "__main__":
     server.run(transport="http", host="127.0.0.1", port=8000, log_level="DEBUG")
