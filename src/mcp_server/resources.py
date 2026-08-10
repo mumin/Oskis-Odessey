@@ -14,18 +14,6 @@ from game import OUTCOMES, state
 resources = FastMCP("Oski's Odyssey resources")
 
 
-@resources.resource("world://location")
-def current_location() -> dict:
-    """Where Oski is standing and what he can see from there."""
-    return state.look()
-
-
-@resources.resource("world://quest_log")
-def quest_log() -> dict:
-    """Everything that has happened this run, in order, rolls included."""
-    return {"turn": state.turn, "entries": list(state.quest_log)}
-
-
 @resources.resource("world://outcomes")
 def outcomes() -> dict:
     """What each d20 total means. The player can read this too — that is the point."""
@@ -45,3 +33,6 @@ def outcomes() -> dict:
             for low, high, name, means in OUTCOMES
         ],
     }
+
+
+# TODO: Task 4

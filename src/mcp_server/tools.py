@@ -41,19 +41,4 @@ def move(direction: str) -> dict:
         return error(exc)
 
 
-@tools.tool
-def roll(dice: str = "1d20", action: str = "") -> dict:
-    """Roll the dice, and find out how the story goes.
-
-    Comes back with every die, the total, and the outcome band the total landed
-    in — critical failure, failure, mixed success, success, critical success —
-    plus what that band means for the scene. Read `world://outcomes` for the
-    whole table.
-
-    The `display` field is one line written for the player to read. Show it
-    before you narrate, every time.
-    """
-    try:
-        return state.roll(dice, action)
-    except ValueError as exc:
-        return error(exc)
+# TODO: Task 5
