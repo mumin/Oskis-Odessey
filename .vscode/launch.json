@@ -1,0 +1,40 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "MCP server (http :8000)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "fastmcp.cli",
+            "args": [
+                "run",
+                "src/main.py:server",
+                "--transport",
+                "http",
+                "--port",
+                "8000",
+                "--log-level",
+                "DEBUG"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": false
+        },
+        {
+            "name": "MCP Inspector (attach :8000)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "./start-mcp-inspector.sh",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Python: current file",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": false
+        }
+    ]
+}
