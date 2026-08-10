@@ -35,4 +35,13 @@ def outcomes() -> dict:
     }
 
 
-# TODO: Task 4
+@resources.resource("world://location")
+def current_location() -> dict:
+    """Where Oski is standing and what he can see from there."""
+    return state.look()
+
+
+@resources.resource("world://quest_log")
+def quest_log() -> dict:
+    """Everything that has happened this run, in order, rolls included."""
+    return {"turn": state.turn, "entries": list(state.quest_log)}
