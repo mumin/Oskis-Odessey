@@ -72,4 +72,22 @@ and ask which way out of the gate they want to take.
 """
 
 
-# TODO: Task 3
+@prompts.prompt
+def describe_scene() -> str:
+    """Describe wherever Oski is standing right now, built from the live game."""
+    view = state.look()
+    exits = ", ".join(f"{d} ({dest})" for d, dest in view["exits"].items()) or "none"
+    lines = [
+        "Describe this scene for the player in three to five sentences, in the",
+        "mock-epic register of Oski's Odyssey. Do not resolve anything — describe,",
+        "then hand the turn back.",
+        "",
+        f"Location: {view['location']} ({view['inspiration']})",
+        f"What is here: {view['description']}",
+        f"In view: {', '.join(view['features']) or 'nothing in particular'}",
+        f"What makes it hard: {view['challenge']}",
+        f"Exits: {exits}",
+    ]
+    if view["at_the_goal"]:
+        lines.append("This is the last room of the Odyssey.")
+    return "\n".join(lines)
